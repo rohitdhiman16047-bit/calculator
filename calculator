@@ -1,0 +1,49 @@
+
+def add(x, y):
+    return x + y
+
+def substract(x, y):
+    return x - y
+
+def multiply(x, y):
+    return x * y
+
+def divide(x, y):
+    if y == 0:
+        return "Error: cannot divide by zero"
+    return x / y
+
+
+operations = {
+    "+": add,
+    "-": substract,
+    "*": multiply,
+    "/": divide,
+}
+
+
+def calculator():
+    while True:
+        try:
+            num1 = float(input("Enter first number: "))
+            op = input("Enter operator (+, -, *, /): ").strip()
+            num2 = float(input("Enter second number: "))
+
+        except ValueError:
+            print("Please enter valid numbers.")
+            continue
+
+        if op not in operations:
+            print("Invalid operator.")
+            continue
+
+        result = operations[op](num1, num2)
+        print(f"Result: {result}")
+
+        if input("Calculate again? (y/n): ").strip().lower() != "y":
+            break
+
+
+if __name__ == "__main__":
+    calculator()
+
